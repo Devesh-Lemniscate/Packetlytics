@@ -1,122 +1,110 @@
 [
   {
-    "timestamp": "2025-10-25T10:35:49.537495",
-    "is_threat": true,
-    "threat_type": "malware_detected",
-    "confidence": 0.8589703240986462,
-    "features": {
-      "total_packets": 349,
-      "unique_src_ips": 23,
-      "unique_dst_ips": 28,
-      "total_bytes": 14299
-    }
-  },
-  {
-    "timestamp": "2025-10-25T10:35:51.538433",
+    "timestamp": "2025-10-25T14:46:10.500714",
     "is_threat": false,
     "threat_type": "normal",
-    "confidence": 0.6704391771422438,
+    "confidence": 0.6727737630759846,
     "features": {
-      "total_packets": 499,
-      "unique_src_ips": 27,
-      "unique_dst_ips": 24,
-      "total_bytes": 86109
+      "total_packets": 401,
+      "unique_src_ips": 30,
+      "unique_dst_ips": 15,
+      "total_bytes": 12411
     }
   },
   {
-    "timestamp": "2025-10-25T10:35:53.539702",
-    "is_threat": true,
-    "threat_type": "port_scan",
-    "confidence": 0.7297701330077347,
+    "timestamp": "2025-10-25T14:46:12.501875",
+    "is_threat": false,
+    "threat_type": "normal",
+    "confidence": 0.7508334845404341,
     "features": {
-      "total_packets": 260,
-      "unique_src_ips": 28,
+      "total_packets": 147,
+      "unique_src_ips": 18,
       "unique_dst_ips": 8,
-      "total_bytes": 24904
+      "total_bytes": 25837
     }
   },
   {
-    "timestamp": "2025-10-25T10:35:55.541215",
-    "is_threat": true,
-    "threat_type": "port_scan",
-    "confidence": 0.9419143949916631,
+    "timestamp": "2025-10-25T14:46:14.503709",
+    "is_threat": false,
+    "threat_type": "normal",
+    "confidence": 0.658843435664816,
     "features": {
-      "total_packets": 344,
+      "total_packets": 116,
       "unique_src_ips": 20,
       "unique_dst_ips": 9,
-      "total_bytes": 89347
+      "total_bytes": 43000
     }
   },
   {
-    "timestamp": "2025-10-25T10:35:57.542733",
+    "timestamp": "2025-10-25T14:46:16.505123",
     "is_threat": false,
     "threat_type": "normal",
-    "confidence": 0.8011580099145419,
+    "confidence": 0.6135435575408861,
     "features": {
-      "total_packets": 395,
-      "unique_src_ips": 26,
-      "unique_dst_ips": 15,
-      "total_bytes": 15409
-    }
-  },
-  {
-    "timestamp": "2025-10-25T10:35:59.544352",
-    "is_threat": false,
-    "threat_type": "normal",
-    "confidence": 0.62347872186368,
-    "features": {
-      "total_packets": 308,
-      "unique_src_ips": 7,
-      "unique_dst_ips": 9,
-      "total_bytes": 99131
-    }
-  },
-  {
-    "timestamp": "2025-10-25T10:36:01.546252",
-    "is_threat": false,
-    "threat_type": "normal",
-    "confidence": 0.8007648250889132,
-    "features": {
-      "total_packets": 198,
-      "unique_src_ips": 24,
-      "unique_dst_ips": 30,
-      "total_bytes": 31255
-    }
-  },
-  {
-    "timestamp": "2025-10-25T10:36:03.547805",
-    "is_threat": false,
-    "threat_type": "normal",
-    "confidence": 0.7991904022508243,
-    "features": {
-      "total_packets": 495,
+      "total_packets": 121,
       "unique_src_ips": 13,
-      "unique_dst_ips": 11,
-      "total_bytes": 11508
+      "unique_dst_ips": 27,
+      "total_bytes": 16325
     }
   },
   {
-    "timestamp": "2025-10-25T10:36:05.549585",
+    "timestamp": "2025-10-25T14:46:18.506418",
+    "is_threat": true,
+    "threat_type": "port_scan",
+    "confidence": 0.759183752795384,
+    "features": {
+      "total_packets": 351,
+      "unique_src_ips": 23,
+      "unique_dst_ips": 10,
+      "total_bytes": 65744
+    }
+  },
+  {
+    "timestamp": "2025-10-25T14:46:20.507964",
     "is_threat": false,
     "threat_type": "normal",
-    "confidence": 0.7431052923132779,
+    "confidence": 0.8204711470840892,
     "features": {
-      "total_packets": 436,
+      "total_packets": 215,
+      "unique_src_ips": 29,
+      "unique_dst_ips": 14,
+      "total_bytes": 51423
+    }
+  },
+  {
+    "timestamp": "2025-10-25T14:46:22.509911",
+    "is_threat": false,
+    "threat_type": "normal",
+    "confidence": 0.6651756574010788,
+    "features": {
+      "total_packets": 456,
       "unique_src_ips": 19,
-      "unique_dst_ips": 5,
-      "total_bytes": 34713
+      "unique_dst_ips": 15,
+      "total_bytes": 96293
     }
   },
   {
-    "timestamp": "2025-10-25T10:36:07.551571",
+    "timestamp": "2025-10-25T14:46:24.511600",
     "is_threat": false,
     "threat_type": "normal",
-    "confidence": 0.8003611813620252,
+    "confidence": 0.6001587903123887,
     "features": {
-      "total_packets": 454,
-      "unique_src_ips": 27,
-      "unique_dst_ips": 26,
-      "total_bytes": 81773
+      "total_packets": 425,
+      "unique_src_ips": 11,
+      "unique_dst_ips": 5,
+      "total_bytes": 22557
+    }
+  },
+  {
+    "timestamp": "2025-10-25T14:46:26.513520",
+    "is_threat": false,
+    "threat_type": "normal",
+    "confidence": 0.6017612544810297,
+    "features": {
+      "total_packets": 126,
+      "unique_src_ips": 18,
+      "unique_dst_ips": 19,
+      "total_bytes": 37761
     }
   }
 ]

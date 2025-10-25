@@ -1,8 +1,6 @@
 """
-"""
-� Packetlytics - Complete Working Dashboard
+📊 Packetlytics - Complete Working Dashboard
 NO sudo prompts, live data generation, threat detection with proper ML integration
-"""
 """
 
 import streamlit as st
@@ -16,44 +14,144 @@ import time
 import subprocess
 import signal
 
-sys.path.insert(0, os.path.abspath('..'))
-
 # Configure page
 st.set_page_config(
-    page_title="� Packetlytics Dashboard",
+    page_title="Packetlytics | Network Security Monitor",
     page_icon="�",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
-# CSS with alert styles
+# Professional CSS styling
 st.markdown("""
 <style>
-    .threat-box {
-        padding: 20px;
-        background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
-        color: white;
-        border-radius: 15px;
-        font-weight: bold;
-        font-size: 28px;
-        text-align: center;
-        animation: pulse 0.8s infinite;
+    /* Global styling */
+    .main {
+        background-color: #0a0e27;
+    }
+    
+    /* Header styling */
+    h1, h2, h3 {
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+    }
+    
+    /* Threat alert box */
+    .threat-alert {
+        padding: 24px;
+        background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        border-left: 6px solid #ef4444;
+        border-radius: 8px;
+        color: #ffffff;
         margin: 20px 0;
-        box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
-        border: 4px solid #ff0000;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
     }
     
-    .normal-box {
-        padding: 15px;
-        background: linear-gradient(135deg, #00cc00 0%, #009900 100%);
-        color: white;
-        border-radius: 10px;
-        font-weight: bold;
-        font-size: 20px;
-        text-align: center;
-        margin: 15px 0;
+    .threat-alert-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     }
     
-    @keyframes pulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.05); opacity: 0.7; }
+    .threat-alert-content {
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+    
+    /* Normal status box */
+    .status-normal {
+        padding: 20px;
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        border-left: 6px solid #10b981;
+        border-radius: 8px;
+        color: #ffffff;
+        margin: 20px 0;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    }
+    
+    .status-normal-title {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Metric cards */
+    div[data-testid="stMetricValue"] {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    
+    div[data-testid="stMetricLabel"] {
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #9ca3af;
+    }
+    
+    /* Sidebar styling */
+    section[data-testid="stSidebar"] {
+        background-color: #0f172a;
+        border-right: 1px solid #1e293b;
+    }
+    
+    section[data-testid="stSidebar"] h1, 
+    section[data-testid="stSidebar"] h2, 
+    section[data-testid="stSidebar"] h3 {
+        color: #f1f5f9;
+    }
+    
+    /* Button styling */
+    .stButton > button {
+        width: 100%;
+        border-radius: 6px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.2s ease;
+    }
+    
+    /* Tab styling */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background-color: transparent;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        background-color: #1e293b;
+        border-radius: 6px 6px 0 0;
+        padding: 12px 24px;
+        font-weight: 500;
+        color: #94a3b8;
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background-color: #334155;
+        color: #ffffff;
+    }
+    
+    /* Dataframe styling */
+    .dataframe {
+        font-size: 13px;
+        border-radius: 6px;
+    }
+    
+    /* Info/warning/error boxes */
+    .stAlert {
+        border-radius: 6px;
+        border: none;
+        font-weight: 500;
+    }
+    
+    /* Divider */
+    hr {
+        margin: 24px 0;
+        border: none;
+        border-top: 1px solid #1e293b;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -150,34 +248,34 @@ def generate_sample():
         return False
 
 # ========== HEADER ==========
-st.title("� Packetlytics - Live Network Security Monitor")
-st.markdown("Real-time AI threat detection with instant alerts")
+st.title("Packetlytics")
+st.markdown("**Network Security Monitoring & Threat Detection Platform**")
 
 # ========== SIDEBAR ==========
 with st.sidebar:
-    st.header("🎛️ Controls")
+    st.header("Control Panel")
     
     # Auto-refresh
-    st.session_state.auto_refresh = st.toggle("🔄 Auto-Refresh (2s)", st.session_state.auto_refresh)
+    st.session_state.auto_refresh = st.toggle("Auto-Refresh (2s)", st.session_state.auto_refresh)
     
     st.markdown("---")
     
     # Analyzer
-    st.subheader("📡 Analyzer")
+    st.subheader("Packet Analyzer")
     analyzer_on = check_analyzer()
     
     if analyzer_on:
-        st.success("✅ Running")
-        if st.button("⏹️ Stop", use_container_width=True):
+        st.success("Status: Running")
+        if st.button("Stop Analyzer", use_container_width=True):
             if stop_analyzer():
-                st.success("Stopped!")
+                st.success("Analyzer stopped")
                 time.sleep(0.3)
                 st.rerun()
             else:
-                st.error("Failed to stop")
+                st.error("Failed to stop analyzer")
     else:
-        st.warning("⚠️ Stopped")
-        if st.button("▶️ Start", use_container_width=True):
+        st.warning("Status: Stopped")
+        if st.button("Start Analyzer", use_container_width=True):
             success, msg = start_analyzer()
             if success:
                 st.success(msg)
@@ -189,15 +287,15 @@ with st.sidebar:
     st.markdown("---")
     
     # Sample data
-    st.subheader("📊 Sample Data")
-    if st.button("🎲 Generate", use_container_width=True):
+    st.subheader("Sample Data")
+    if st.button("Generate Sample Data", use_container_width=True):
         with st.spinner("Generating..."):
             if generate_sample():
-                st.success("✅ Generated!")
+                st.success("Sample data generated successfully")
                 time.sleep(0.3)
                 st.rerun()
             else:
-                st.error("Failed")
+                st.error("Generation failed")
 
 # ========== LOAD DATA ==========
 packets_df = load_packets()
@@ -212,39 +310,41 @@ if predictions:
     is_threat = latest.get('is_threat', False)
     
     if is_threat:
-        threat_type = latest.get('threat_type', 'Unknown').upper()
+        threat_type = latest.get('threat_type', 'Unknown').upper().replace('_', ' ')
         confidence = latest.get('confidence', 0) * 100
         timestamp = latest.get('timestamp', '')
         
         # Show alert
         st.markdown(f"""
-        <div class="threat-box">
-            🚨 THREAT ALERT 🚨<br>
-            {threat_type}<br>
-            Confidence: {confidence:.1f}%<br>
-            {timestamp}
+        <div class="threat-alert">
+            <div class="threat-alert-title">THREAT DETECTED</div>
+            <div class="threat-alert-content">
+                <strong>Type:</strong> {threat_type}<br>
+                <strong>Confidence:</strong> {confidence:.1f}%<br>
+                <strong>Time:</strong> {timestamp}
+            </div>
         </div>
         """, unsafe_allow_html=True)
         
         # Toast
         if st.session_state.last_threat != threat_type:
-            st.toast(f"🚨 {threat_type} DETECTED!", icon="🚨")
+            st.toast(f"Threat detected: {threat_type}", icon="⚠️")
             st.session_state.last_threat = threat_type
     else:
         confidence = latest.get('confidence', 0) * 100
         st.markdown(f"""
-        <div class="normal-box">
-            ✅ System Normal (Confidence: {confidence:.1f}%)
+        <div class="status-normal">
+            <div class="status-normal-title">System Status: Normal | Confidence: {confidence:.1f}%</div>
         </div>
         """, unsafe_allow_html=True)
         st.session_state.last_threat = None
 else:
-    st.info("🔄 Waiting for data... Generate sample data or start analyzer")
+    st.info("Waiting for data... Start the analyzer or generate sample data to begin monitoring")
 
 st.markdown("---")
 
 # ========== TABS ==========
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["📊 Overview", "📡 Live Packets", "🎯 ML Analysis", "🚨 Threat Intel", "📈 Advanced Stats"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["Overview", "Live Packets", "ML Analysis", "Threat Intelligence", "Statistics"])
 
 # ========== TAB 1: OVERVIEW ==========
 with tab1:
@@ -252,7 +352,7 @@ with tab1:
     
     with col1:
         total = stats.get('total_packets', len(packets_df))
-        st.metric("Packets", f"{total:,}")
+        st.metric("Total Packets", f"{total:,}")
     
     with col2:
         preds = len(predictions)
@@ -260,7 +360,7 @@ with tab1:
     
     with col3:
         threats = sum(1 for p in predictions if p.get('is_threat', False))
-        st.metric("Threats", threats)
+        st.metric("Threats Detected", threats)
     
     with col4:
         if predictions:
@@ -275,7 +375,7 @@ with tab1:
     
     # Timeline chart
     if predictions and len(predictions) > 1:
-        st.subheader("🔴 Live Activity")
+        st.subheader("Activity Timeline")
         
         times = []
         confs = []
@@ -287,14 +387,14 @@ with tab1:
                 ts = ts.split('T')[1][:8]
             times.append(ts)
             confs.append(p.get('confidence', 0) * 100)
-            colors.append('#ff0000' if p.get('is_threat', False) else '#00cc00')
+            colors.append('#dc2626' if p.get('is_threat', False) else '#059669')
         
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=times,
             y=confs,
             mode='lines+markers',
-            line=dict(color='#0066cc', width=2),
+            line=dict(color='#3b82f6', width=2),
             marker=dict(size=8, color=colors, line=dict(width=1, color='white'))
         ))
         
@@ -303,10 +403,17 @@ with tab1:
             yaxis_title="Confidence (%)",
             height=350,
             showlegend=False,
-            margin=dict(l=20, r=20, t=20, b=20)
+            margin=dict(l=20, r=20, t=20, b=20),
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            font=dict(color='#94a3b8')
         )
         
         st.plotly_chart(fig, config={"displayModeBar": False})
+
+# ========== TAB 2: LIVE PACKETS ==========
+with tab2:
+    st.header("Live Network Packets")
 
 # ========== TAB 2: LIVE PACKETS ==========
 with tab2:
@@ -344,16 +451,16 @@ with tab2:
             st.metric("Avg Size", f"{avg:.0f}B")
         
         st.markdown("---")
-        st.subheader(f"🔴 Live: {len(df)} packets")
+        st.subheader(f"Recent Activity: {len(df)} packets")
         
         display = df.sort_values('Timestamp', ascending=False).head(100)
         st.dataframe(display, height=400)
     else:
-        st.warning("No packets. Generate sample data or start analyzer.")
+        st.warning("No packet data available. Start the analyzer or generate sample data.")
 
 # ========== TAB 3: ML ANALYSIS ==========
 with tab3:
-    st.header("🎯 ML Prediction Analysis")
+    st.header("Machine Learning Prediction Analysis")
     
     if predictions:
         # Summary metrics
@@ -366,9 +473,9 @@ with tab3:
         with col1:
             st.metric("Total Predictions", total_preds)
         with col2:
-            st.metric("✅ Normal", normal_preds, delta=f"{(normal_preds/total_preds*100):.1f}%")
+            st.metric("Normal Traffic", normal_preds, delta=f"{(normal_preds/total_preds*100):.1f}%")
         with col3:
-            st.metric("🚨 Threats", threat_preds, delta=f"{threat_rate:.1f}%", delta_color="inverse")
+            st.metric("Threats", threat_preds, delta=f"{threat_rate:.1f}%", delta_color="inverse")
         with col4:
             avg_conf = sum(p.get('confidence', 0) for p in predictions) / len(predictions) * 100
             st.metric("Avg Confidence", f"{avg_conf:.1f}%")
@@ -379,32 +486,34 @@ with tab3:
         col1, col2 = st.columns(2)
         
         with col1:
-            st.subheader("📊 Prediction Distribution")
+            st.subheader("Prediction Distribution")
             
             fig = go.Figure(data=[go.Pie(
                 labels=['Normal', 'Threat'],
                 values=[normal_preds, threat_preds],
-                marker=dict(colors=['#00cc00', '#ff0000']),
+                marker=dict(colors=['#059669', '#dc2626']),
                 hole=0.5
             )])
             
             fig.update_layout(
                 height=300,
                 margin=dict(l=20, r=20, t=40, b=20),
-                annotations=[dict(text=f'{threat_rate:.1f}%<br>Threat Rate', x=0.5, y=0.5, font_size=16, showarrow=False)]
+                annotations=[dict(text=f'{threat_rate:.1f}%<br>Threat Rate', x=0.5, y=0.5, font_size=16, showarrow=False)],
+                paper_bgcolor='rgba(0,0,0,0)',
+                font=dict(color='#94a3b8')
             )
             
             st.plotly_chart(fig, config={"displayModeBar": False})
         
         with col2:
-            st.subheader("📈 Confidence Distribution")
+            st.subheader("Confidence Distribution")
             
             confidences = [p.get('confidence', 0) * 100 for p in predictions]
             
             fig = go.Figure(data=[go.Histogram(
                 x=confidences,
                 nbinsx=20,
-                marker=dict(color='#0066cc')
+                marker=dict(color='#3b82f6')
             )])
             
             fig.update_layout(
@@ -412,7 +521,10 @@ with tab3:
                 yaxis_title="Count",
                 height=300,
                 margin=dict(l=20, r=20, t=40, b=20),
-                showlegend=False
+                showlegend=False,
+                paper_bgcolor='rgba(0,0,0,0)',
+                plot_bgcolor='rgba(0,0,0,0)',
+                font=dict(color='#94a3b8')
             )
             
             st.plotly_chart(fig, config={"displayModeBar": False})
@@ -420,7 +532,7 @@ with tab3:
         st.markdown("---")
         
         # Recent predictions
-        st.subheader("📋 Recent Predictions")
+        st.subheader("Recent Predictions")
         
         for pred in reversed(predictions[-10:]):
             is_threat = pred.get('is_threat', False)
@@ -435,24 +547,24 @@ with tab3:
             
             with col1:
                 if is_threat:
-                    st.error(f"🚨 **THREAT**: {threat_type.replace('_', ' ').upper()}")
+                    st.error(f"**THREAT**: {threat_type.replace('_', ' ').upper()}")
                 else:
-                    st.success(f"✅ **NORMAL TRAFFIC**")
+                    st.success(f"**NORMAL TRAFFIC**")
             
             with col2:
                 st.write(f"**Confidence**: {conf:.1f}%")
                 st.progress(conf / 100)
             
             with col3:
-                st.caption(f"⏰ {ts}")
+                st.caption(f"Time: {ts}")
             
             st.markdown("---")
     else:
-        st.info("No predictions yet. Start analyzer to see ML analysis.")
+        st.info("No predictions available. Start the analyzer to see machine learning analysis.")
 
 # ========== TAB 4: THREAT INTELLIGENCE ==========
 with tab4:
-    st.header("🚨 Threat Intelligence Dashboard")
+    st.header("Threat Intelligence Dashboard")
     
     if predictions:
         threats = [p for p in predictions if p.get('is_threat', False)]
@@ -462,7 +574,7 @@ with tab4:
             col1, col2, col3, col4 = st.columns(4)
             
             with col1:
-                st.metric("🚨 Total Threats", len(threats))
+                st.metric("Total Threats", len(threats))
             
             with col2:
                 # Threat types
@@ -471,7 +583,7 @@ with tab4:
                     tt = t.get('threat_type', 'unknown')
                     threat_types[tt] = threat_types.get(tt, 0) + 1
                 most_common = max(threat_types, key=lambda x: threat_types[x]) if threat_types else "N/A"
-                st.metric("Most Common", str(most_common).replace('_', ' ').title())
+                st.metric("Most Common Type", str(most_common).replace('_', ' ').title())
             
             with col3:
                 avg_threat_conf = sum(t.get('confidence', 0) for t in threats) / len(threats) * 100
@@ -479,7 +591,7 @@ with tab4:
             
             with col4:
                 recent_threats = len([t for t in threats[-10:] if t in threats[-5:]])
-                st.metric("Recent Threats (last 5)", recent_threats, delta="⚠️" if recent_threats > 2 else "✓")
+                st.metric("Recent Threats (last 5)", recent_threats)
             
             st.markdown("---")
             
@@ -487,7 +599,7 @@ with tab4:
             col1, col2 = st.columns(2)
             
             with col1:
-                st.subheader("🎯 Threat Types Distribution")
+                st.subheader("Threat Types Distribution")
                 
                 if threat_types:
                     labels = [k.replace('_', ' ').title() for k in threat_types.keys()]
@@ -496,20 +608,23 @@ with tab4:
                     fig = go.Figure(data=[go.Bar(
                         x=labels,
                         y=values,
-                        marker=dict(color='#ff0000')
+                        marker=dict(color='#dc2626')
                     )])
                     
                     fig.update_layout(
                         xaxis_title="Threat Type",
                         yaxis_title="Count",
                         height=300,
-                        margin=dict(l=20, r=20, t=20, b=20)
+                        margin=dict(l=20, r=20, t=20, b=20),
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        plot_bgcolor='rgba(0,0,0,0)',
+                        font=dict(color='#94a3b8')
                     )
                     
                     st.plotly_chart(fig, config={"displayModeBar": False})
             
             with col2:
-                st.subheader("⚠️ Threat Severity Timeline")
+                st.subheader("Threat Severity Timeline")
                 
                 # Create timeline of threats
                 times = []
@@ -526,10 +641,10 @@ with tab4:
                     x=times,
                     y=confs,
                     mode='lines+markers',
-                    marker=dict(size=10, color='#ff0000'),
-                    line=dict(color='#ff0000', width=2),
+                    marker=dict(size=10, color='#dc2626'),
+                    line=dict(color='#dc2626', width=2),
                     fill='tozeroy',
-                    fillcolor='rgba(255, 0, 0, 0.2)'
+                    fillcolor='rgba(220, 38, 38, 0.2)'
                 ))
                 
                 fig.update_layout(
@@ -537,7 +652,10 @@ with tab4:
                     yaxis_title="Confidence (%)",
                     height=300,
                     margin=dict(l=20, r=20, t=20, b=20),
-                    showlegend=False
+                    showlegend=False,
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)',
+                    font=dict(color='#94a3b8')
                 )
                 
                 st.plotly_chart(fig, config={"displayModeBar": False})
@@ -545,7 +663,7 @@ with tab4:
             st.markdown("---")
             
             # Detailed threat list
-            st.subheader("📋 Threat Details")
+            st.subheader("Threat Details")
             
             threat_data = []
             for t in reversed(threats[-15:]):
@@ -557,21 +675,21 @@ with tab4:
                     'Time': ts,
                     'Type': t.get('threat_type', 'unknown').replace('_', ' ').title(),
                     'Confidence': f"{t.get('confidence', 0) * 100:.1f}%",
-                    'Severity': '🔴 High' if t.get('confidence', 0) > 0.8 else '🟠 Medium'
+                    'Severity': 'High' if t.get('confidence', 0) > 0.8 else 'Medium'
                 })
             
             if threat_data:
                 df_threats = pd.DataFrame(threat_data)
                 st.dataframe(df_threats, height=300, use_container_width=True)
         else:
-            st.success("🎉 No threats detected! System is secure.")
+            st.success("No threats detected. System is secure.")
             st.info("All network traffic appears normal. Continue monitoring for any anomalies.")
     else:
-        st.info("No threat data available yet. Start analyzer to begin threat monitoring.")
+        st.info("No threat data available. Start the analyzer to begin threat monitoring.")
 
 # ========== TAB 5: ADVANCED STATISTICS ==========
 with tab5:
-    st.header("📈 Advanced Network Statistics")
+    st.header("Network Statistics")
     
     if not packets_df.empty:
         col1, col2 = st.columns(2)
@@ -589,7 +707,9 @@ with tab5:
             fig.update_layout(
                 title="Protocols",
                 height=350,
-                margin=dict(l=20, r=20, t=40, b=20)
+                margin=dict(l=20, r=20, t=40, b=20),
+                paper_bgcolor='rgba(0,0,0,0)',
+                font=dict(color='#94a3b8')
             )
             
             st.plotly_chart(fig, config={"displayModeBar": False})
@@ -604,14 +724,17 @@ with tab5:
                     x=top.values,
                     y=top.index,
                     orientation='h',
-                    marker=dict(color='#0066cc')
+                    marker=dict(color='#3b82f6')
                 )])
                 
                 fig.update_layout(
                     title="Top 10 IPs",
                     xaxis_title="Count",
                     height=350,
-                    margin=dict(l=20, r=20, t=40, b=20)
+                    margin=dict(l=20, r=20, t=40, b=20),
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)',
+                    font=dict(color='#94a3b8')
                 )
                 
                 st.plotly_chart(fig, config={"displayModeBar": False})
@@ -622,13 +745,13 @@ with tab5:
         col1, col2 = st.columns(2)
         
         with col1:
-            st.subheader("📦 Packet Size Distribution")
+            st.subheader("Packet Size Distribution")
             size_col = 'Size' if 'Size' in packets_df.columns else 'Packet Size'
             if size_col in packets_df.columns:
                 fig = go.Figure(data=[go.Histogram(
                     x=packets_df[size_col],
                     nbinsx=30,
-                    marker=dict(color='#109618')
+                    marker=dict(color='#059669')
                 )])
                 
                 fig.update_layout(
@@ -636,13 +759,16 @@ with tab5:
                     yaxis_title="Frequency",
                     height=300,
                     margin=dict(l=20, r=20, t=20, b=20),
-                    showlegend=False
+                    showlegend=False,
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)',
+                    font=dict(color='#94a3b8')
                 )
                 
                 st.plotly_chart(fig, config={"displayModeBar": False})
         
         with col2:
-            st.subheader("🔢 Top Destination Ports")
+            st.subheader("Top Destination Ports")
             dst_port_col = 'Dst_Port' if 'Dst_Port' in packets_df.columns else 'Destination Port'
             if dst_port_col in packets_df.columns:
                 top_ports = packets_df[dst_port_col].value_counts().head(10)
@@ -650,7 +776,7 @@ with tab5:
                 fig = go.Figure(data=[go.Bar(
                     x=top_ports.index.astype(str),
                     y=top_ports.values,
-                    marker=dict(color='#dc3912')
+                    marker=dict(color='#dc2626')
                 )])
                 
                 fig.update_layout(
@@ -658,7 +784,10 @@ with tab5:
                     yaxis_title="Count",
                     height=300,
                     margin=dict(l=20, r=20, t=20, b=20),
-                    showlegend=False
+                    showlegend=False,
+                    paper_bgcolor='rgba(0,0,0,0)',
+                    plot_bgcolor='rgba(0,0,0,0)',
+                    font=dict(color='#94a3b8')
                 )
                 
                 st.plotly_chart(fig, config={"displayModeBar": False})
@@ -667,7 +796,7 @@ with tab5:
         
         # Traffic timeline
         if 'Timestamp' in packets_df.columns:
-            st.subheader("📈 Network Traffic Over Time")
+            st.subheader("Network Traffic Over Time")
             
             packets_df['Minute'] = pd.to_datetime(packets_df['Timestamp']).dt.floor('1min')
             traffic = packets_df.groupby('Minute').size().reset_index(name='count')
@@ -677,10 +806,10 @@ with tab5:
                 x=traffic['Minute'],
                 y=traffic['count'],
                 mode='lines+markers',
-                marker=dict(size=6, color='#0066cc'),
-                line=dict(color='#0066cc', width=2),
+                marker=dict(size=6, color='#3b82f6'),
+                line=dict(color='#3b82f6', width=2),
                 fill='tozeroy',
-                fillcolor='rgba(0, 102, 204, 0.2)'
+                fillcolor='rgba(59, 130, 246, 0.2)'
             ))
             
             fig.update_layout(
@@ -688,12 +817,15 @@ with tab5:
                 yaxis_title="Packets per Minute",
                 height=300,
                 margin=dict(l=20, r=20, t=20, b=20),
-                showlegend=False
+                showlegend=False,
+                paper_bgcolor='rgba(0,0,0,0)',
+                plot_bgcolor='rgba(0,0,0,0)',
+                font=dict(color='#94a3b8')
             )
             
             st.plotly_chart(fig, config={"displayModeBar": False})
     else:
-        st.info("No data for statistics")
+        st.info("No data available for statistics. Start the analyzer or generate sample data.")
 
 # ========== AUTO REFRESH ==========
 if st.session_state.auto_refresh:
